@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry My Love</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 105, 180, 0.3);
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 500px;
+    margin: auto;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 35px;
+}
+
+p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4b5c;
+    color: white;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 Sorry My Cuteii💖</h1>
+
+    <p id="message1"></p>
+    <p id="message2"></p>
+
+    <button class="btn" onclick="showMessage()">Read My Heart 💌</button>
+</div>
+
+<script>
+// Customize Names
+let yourName = "Rudra";
+let herName = "Vaishavi";
+
+document.getElementById("message1").innerHTML =
+"Dear " + Vaishnavi + ", I know I made a mistake and hurt you. That was never my intention. You mean everything to me, and seeing you upset makes me realize how important you truly are in my life.";
+
+function showMessage() {
+    document.getElementById("message2").innerHTML =
+    "I am really sorry " + Vaishnavi + ". Please forgive me. Your smile is my happiness, and I promise to be better. Forever yours, " + yourName + " 💞";
+}
+
+// Floating hearts generator
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
